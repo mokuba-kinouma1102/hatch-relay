@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>窓へ移動中…</title>
+<style>
+  body { font-family: sans-serif; margin: 2em 1.2em; line-height: 1.7; color: #222; }
+  a.btn { display: inline-block; padding: .7em 1.4em; border: 1px solid #888; border-radius: .6em; color: #222; text-decoration: none; }
+</style>
+</head>
+<body>
+<p id="msg">窓へ移動しています…</p>
+<p><a class="btn" id="go" href="#">窓を開く</a></p>
+<script>
+(function () {
+  var t = location.hash.slice(1) || new URLSearchParams(location.search).get('t') || '';
+  var uuid = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
+  var msg = document.getElementById('msg');
+  var go = document.getElementById('go');
+  if (!uuid.test(t)) {
+    msg.textContent = '宛先が正しくありません。';
+    go.style.display = 'none';
+    return;
+  }
+  var url = 'hatch://thread/' + t;
+  go.href = url;
+  msg.textContent = '窓へ移動しています… 自動で開かない場合は、下のボタンを押してください。';
+  setTimeout(function () { location.href = url; }, 600);
+})();
+</script>
+</body>
+</html>
